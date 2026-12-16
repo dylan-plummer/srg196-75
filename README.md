@@ -1,6 +1,8 @@
 # Strongly regular graphs with parameters (196,75,26,30)
 
-Dylan Plummer and Anton Kovaľ. Version 1.0, 16 December 2026. Preprint: [`note/srg196_75.pdf`](note/srg196_75.pdf).
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25301633.svg)](https://doi.org/10.5281/zenodo.25301633)
+
+Dylan Plummer and Anton Kovaľ. Version 1.0, 16 December 2026. Archived at [doi:10.5281/zenodo.25301633](https://doi.org/10.5281/zenodo.25301633). Preprint: [`note/srg196_75.pdf`](note/srg196_75.pdf).
 
 ## Results
 
@@ -68,9 +70,10 @@ The construction, the six examples and the proofs are due to the first author (f
 author contributed the record of earlier attempts on this parameter set and an independent rebuild of all six graphs
 from the text of the note (formula (1) and Table 1, with separate code written with Claude Opus 5.5, without using
 the first author's programs), including the exact A² test, the 4-clique counts and the automorphism groups (separate
-individualization-refinement code and nauty). The second author's search found the completeness count of
-Proposition 4.2 (3,360 solutions up to the order of the three links from grid 0); `verify/complete/` is the first
-author's independent second run (20,160 = 6 × 3,360 ordered solutions, the same six classes).
+individualization-refinement code and nauty). The second author's search, also written with Claude Opus 5.5, found
+the completeness count of Proposition 4.2 (3,360 solutions up to the order of the three links from grid 0, split
+336, 336, 1008, 1008, 336, 336 over the six graphs); `verify/complete/` is the first author's independent second run
+(20,160 = 6 × 3,360 ordered solutions, the same six classes).
 
 ## License
 
