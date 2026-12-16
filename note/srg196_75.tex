@@ -5,7 +5,7 @@
 \usepackage{amssymb,amsmath,mathtools}
 \usepackage{booktabs}
 \usepackage[hidelinks,hypertexnames=false]{hyperref}
-\hypersetup{pdftitle={Strongly regular graphs with parameters (196,75,26,30)},pdfauthor={Dylan Plummer}}
+\hypersetup{pdftitle={Strongly regular graphs with parameters (196,75,26,30)},pdfauthor={Dylan Plummer, Anton Koval'}}
 \usepackage{tikz}
 \setlength{\emergencystretch}{1.5em}
 
@@ -24,7 +24,10 @@
 \author{Dylan Plummer}
 \address{Postdoctoral Fellow, Case Western Reserve University School of Medicine, Cleveland, Ohio, USA\newline ORCID 0000-0002-8901-5369}
 \email{dylan.plummer@case.edu}
-\date{Draft, 15 December 2026}
+\author{Anton Kova\v{l}}
+\address{AI Lead, V\'UB banka, Bratislava, Slovakia\newline ORCID 0009-0009-3182-6626}
+\email{akoval@pobox.sk}
+\date{Version 1.0, 16 December 2026}
 
 \subjclass[2020]{05E30}
 \keywords{strongly regular graph, negative Latin square type, rook graph, Fourier analysis}
@@ -32,7 +35,7 @@
 \begin{document}
 
 \begin{abstract}
-We construct six pairwise nonisomorphic strongly regular graphs with parameters $(196,75,26,30)$. These are the parameters of negative Latin square type $\mathrm{NL}_5(14)$; since $14$ is not a prime power and no abelian group of order $196$ contains a partial difference set of this type, the standard cyclotomic and partial difference set constructions do not apply. The vertex set is the union of four $7\times7$ rook graphs, and every link between two grids is given by a binary $7\times7$ pattern applied to coordinate differences, except that the links among three of the grids reflect the first coordinate. For one example a Fourier computation over $\F$ proves strong regularity by hand: the reflection pairs opposite frequencies, and on each pair the off-diagonal part squares to $49$ times the identity. The six graphs have automorphism groups of orders $21$, $21$, $7$, $7$, $21$ and $21$, and none of them is vertex-transitive.
+We construct six pairwise nonisomorphic strongly regular graphs with parameters $(196,75,26,30)$. These are the parameters of negative Latin square type $\mathrm{NL}_5(14)$; since $14$ is not a prime power and no abelian group of order $196$ contains a partial difference set of this type, the standard cyclotomic and partial difference set constructions do not apply. The vertex set is the union of four $7\times7$ rook graphs, and every link between two grids is given by a binary $7\times7$ pattern applied to coordinate differences, except that the links among three of the grids reflect the first coordinate. For one example a Fourier computation over $\F$ proves strong regularity by hand: the reflection pairs opposite frequencies, and on each pair the off-diagonal part squares to $49$ times the identity. The six graphs have automorphism groups of orders $21$, $21$, $7$, $7$, $21$ and $21$, and none of them is vertex-transitive. An exhaustive search shows that they are the only examples in this four-grid model when every link has overlaps invariant under the reflection and opposite links have equal overlaps.
 \end{abstract}
 
 \maketitle
@@ -45,7 +48,7 @@ A strongly regular graph with parameters $(196,75,26,30)$ has restricted eigenva
 There are at least six pairwise nonisomorphic strongly regular graphs with parameters $(196,75,26,30)$, and hence at least six with parameters $(196,120,74,72)$.
 \end{theorem}
 
-Section~\ref{sec:constr} gives the construction and reduces strong regularity to one matrix identity on a subspace of dimension $144$. Section~\ref{sec:fourier} proves that identity for the first example by a Fourier computation that can be checked by hand. Section~\ref{sec:six} lists binary data for all six examples and the invariants that distinguish them.
+Section~\ref{sec:constr} gives the construction and reduces strong regularity to one matrix identity on a subspace of dimension $144$. Section~\ref{sec:fourier} proves that identity for the first example by a Fourier computation that can be checked by hand. Section~\ref{sec:six} lists binary data for all six examples and the invariants that distinguish them, and shows that under two conditions on the links (Proposition~\ref{prop:complete}) the model has no other strongly regular graphs.
 
 \section{Four grids}\label{sec:constr}
 
@@ -199,21 +202,44 @@ $\Gamma_6$ & $118293$ & $C_7\rtimes C_3$ & $7$, $21^9$\\
 \end{tabular}
 \end{table}
 
-\begin{remark}\label{rem:search}
-The examples come from a search over binary $7\times7$ arrays with all row and column sums $3$. Writing $C(d)$ for the overlap of such an array with its translate by $d$, squaring the off-diagonal part on $U$ shows that on the three links from grid $0$ the overlaps must add up to $63$ at $d=0$, $21$ for a nonzero axial shift and $28$ when both coordinates of $d$ are nonzero. The search kept overlaps invariant under reflection of the first coordinate, matched triples by this condition and solved for the opposite links by requiring the two paths of length two through the other grids to cancel on every paired frequency. Only the exact data of Table~\ref{tab:masks} are needed for Theorem~\ref{thm:main}; the search gives no upper bound on the number of isomorphism classes.
-\end{remark}
+For an array $B$ write $C_B(d)=\sum_{s\in\F^2}B(s)B(s-d)$ for its overlap with its translate by $d$, and $C_{ij}=C_{B_{ij}}$. The examples come from a search over arrays with all row and column sums $3$. Squaring the off-diagonal part on $U$, the block of $M^2$ at grid $0$ equals $49I$ exactly when
+\begin{equation}\label{eq:overlap}
+ C_{01}+C_{02}+C_{03}=K,\qquad K(d)=28-7[d_x=0]-7[d_y=0]+49[d=0],
+\end{equation}
+that is, $63$ at $d=0$, $21$ for a nonzero axial shift and $28$ when both coordinates of $d$ are nonzero. The other blocks of $M^2$ at pairs $(0,j)$ are sums of two compositions of links through the other grids. A translation kernel vanishes on functions with zero row and column sums exactly when it is a sum $g(x)+h(y)$, so the vanishing of each such block is a linear condition on the two compositions.
+
+\begin{proposition}\label{prop:complete}
+Let $\Gamma$ be a graph on the four grids defined by $B_{ij}(x-\epsilon_{ij}z,\,y-w)=1$ for binary arrays $B_{ij}$ with all row and column sums $3$, such that
+\begin{enumerate}
+\item[(a)] every overlap $C_{ij}$ is invariant under $(d_x,d_y)\mapsto(-d_x,d_y)$, and
+\item[(b)] opposite links have equal overlaps: $C_{01}=C_{23}$, $C_{02}=C_{13}$ and $C_{03}=C_{12}$.
+\end{enumerate}
+If $\Gamma$ is strongly regular, then it is isomorphic to one of $\Gamma_1,\dots,\Gamma_6$.
+\end{proposition}
+
+\begin{proof}[Computation]
+Of the $68\,938\,800$ binary $7\times7$ arrays with all row and column sums $3$, exactly $32\,340$ satisfy~(a), and they form $660$ orbits under translation. Translating grid $j$ translates $B_{0j}$ and does not change the isomorphism class, so $B_{01}$, $B_{02}$, $B_{03}$ may be taken from fixed orbit representatives. Then~\eqref{eq:overlap} holds for $97\,152$ ordered triples of representatives, or $16\,192$ triples up to order. For each, by~(b), $B_{23}$, $B_{13}$ and $B_{12}$ range over all arrays with the overlaps of $B_{01}$, $B_{02}$ and $B_{03}$. Exactly $20\,160$ choices satisfy the three linear conditions at the pairs $(0,j)$. All of them satisfy $A^2=45I-4A+30J$ exactly. Canonical forms computed with bliss~\cite{JK07} show that they give exactly the six graphs of Table~\ref{tab:masks}, with $2016$, $2016$, $6048$, $6048$, $2016$ and $2016$ choices for $\Gamma_1,\dots,\Gamma_6$.
+\end{proof}
+
+The second author's search, run earlier with separate code, counts the triples at grid $0$ up to order. It found the same $68\,938\,800$ arrays, $660$ orbits and $16\,192$ triples, and $3360=20\,160/6$ solutions, which give exactly the same six isomorphism classes. Only the exact data of Table~\ref{tab:masks} are needed for Theorem~\ref{thm:main}. Graphs outside the model, or inside it but violating~(a) or~(b), are not covered by Proposition~\ref{prop:complete}.
 
 \begin{remark}\label{rem:models}
-The examples are invariant under the translations $(i,x,y)\mapsto(i,x,y+c)$ but not under the full translation group $\F^2$ acting on all four grids, since their automorphism groups have order $7$ or $21$. In particular they are not block-circulant over a group of order $49$ with four fibers, and by~\cite{DW16} none is a Cayley graph of an abelian group. The construction is a two-dimensional analogue of twisting a block-circulant model by multipliers: here the twist is the linear map $(x,y)\mapsto(-x,y)$ on three of the six links.
+The examples are invariant under the translations $(i,x,y)\mapsto(i,x,y+c)$ but not under the full translation group $\F^2$ acting on all four grids, since their automorphism groups have order $7$ or $21$. In particular they are not block-circulant over a group of order $49$ with four fibers, and by~\cite{DW16} none is a Cayley graph of an abelian group. The construction is a two-dimensional analogue of twisting a block-circulant model by multipliers: here the twist is the linear map $(x,y)\mapsto(-x,y)$ on three of the six links. Both features are needed: a search of the second author on 19 November 2026 over four fibers on $\F^2$ with inner degree $12$ and link degree $21$, untwisted and with links whose Fourier coefficients have constant modulus, found no examples. In the first example the moduli of the Fourier coefficients of the links are not constant; only the sum of their squares over the three links from grid $0$ is, by~\eqref{eq:49}.
 \end{remark}
 
 \section*{Data and verification}
 
-The repository contains the six graphs and their complements in graph6 format, the adjacency matrix of $\Gamma_A$, the data of Table~\ref{tab:masks}, the programs that generate the graphs from this data (\texttt{construct/}) and checks of all statements: \texttt{construct/audit.py} reads the graph files, checks $A^2=45I-4A+30J$ and its analog for the complements, Lemma~\ref{lem:lines} and the identities for $T$ and $W$, and counts $4$-cliques; \texttt{construct/symmetry.py} computes the automorphism groups with nauty and bliss. The scripts in \texttt{verify/} were written from the statements of this note, without importing code from \texttt{construct/}: \texttt{verify/audit\_indep.py} rebuilds all six graphs from~\eqref{eq:rule} and Table~\ref{tab:masks}, compares them with the files, checks $A^2=45I-4A+30J$ in exact integer arithmetic, recounts the $4$-cliques and recomputes the automorphism groups and a canonical form for each graph; \texttt{verify/audit\_fourier.py} checks Lemma~\ref{lem:lines}, \eqref{eq:49}, the phase table and the square of the $8\times8$ block.
+The repository contains the six graphs and their complements in graph6 format, the adjacency matrix of $\Gamma_1$, the data of Table~\ref{tab:masks}, the programs that generate the graphs from this data (\texttt{construct/}) and checks of all statements: \texttt{construct/audit.py} reads the graph files, checks $A^2=45I-4A+30J$ and its analog for the complements, Lemma~\ref{lem:lines} and the identities for $T$ and $W$, and counts $4$-cliques; \texttt{construct/symmetry.py} computes the automorphism groups with nauty and bliss. The scripts in \texttt{verify/} were written from the statements of this note, without importing code from \texttt{construct/}: \texttt{verify/audit\_indep.py} rebuilds all six graphs from~\eqref{eq:rule} and Table~\ref{tab:masks}, compares them with the files, checks $A^2=45I-4A+30J$ in exact integer arithmetic, recounts the $4$-cliques and recomputes the automorphism groups and a canonical form for each graph; \texttt{verify/audit\_fourier.py} checks Lemma~\ref{lem:lines}, \eqref{eq:49}, the phase table and the square of the $8\times8$ block. For Proposition~\ref{prop:complete}, \texttt{verify/complete/enum.c} enumerates the arrays and keeps those satisfying~(a), and \texttt{verify/complete/search.py} first checks that $\Gamma_1,\dots,\Gamma_6$ satisfy~(a), (b), \eqref{eq:overlap} and all six linear conditions, then carries out the search; its output is \texttt{verify/complete/search.txt}.
+
+The second author independently rebuilt all six graphs from~\eqref{eq:rule} and Table~\ref{tab:masks} with separate code. All six satisfy $A^2=45I-4A+30J$ exactly, confirmed by a second bitset count, and agree entry by entry with the graph6 files. The $4$-clique counts agree with Table~\ref{tab:inv}. Lemma~\ref{lem:lines}, the identities for $T$ and $W$, \eqref{eq:49} and the square of the $8\times8$ block were checked as well. The automorphism groups and vertex orbits, recomputed with separate individualization-refinement code and with nauty, agree with Table~\ref{tab:inv}.
+
+\section*{Contributions}
+
+The construction, the six examples and the proofs are due to the first author, found with GPT~6.3 Astra. The second author contributed the record of earlier attempts on this parameter set (Remark~\ref{rem:models}), the search behind Proposition~\ref{prop:complete}, which the first author's programs repeated independently, and the independent verification described above.
 
 \section*{Use of AI}
 
-GPT~6.3 Astra (OpenAI) found the construction and the six examples and wrote a first note with the programs in \texttt{construct/}. Claude Opus~5.5 (Anthropic) audited the construction, wrote the independent checks in \texttt{verify/} and drafted this text. The author has verified every proof and every computational claim.
+GPT~6.3 Astra (OpenAI) found the construction and the six examples and wrote a first note with the programs in \texttt{construct/}. Claude Opus~5.5 (Anthropic) audited the construction, wrote the independent checks in \texttt{verify/} and drafted this text. The first author has verified every proof and every computational claim. The second author's independent rebuild of the six graphs from the text of this note was carried out with Claude Opus~5.5 (Anthropic), without using the first author's programs.
 
 \begin{thebibliography}{9}
 \bibitem{BrT} A.~E. Brouwer, Parameters of strongly regular graphs, \url{https://aeb.win.tue.nl/graphs/srg/srgtab.html}, accessed 15 December 2026.

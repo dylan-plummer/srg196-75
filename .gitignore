@@ -3,3 +3,5 @@ __pycache__/
 note/*.aux
 note/*.log
 note/*.out
+verify/complete/enum
+verify/complete/kept.bin

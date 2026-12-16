@@ -1,0 +1,15 @@
+arrays with row/column sums 3 and reflection-invariant autocorrelation: 32340
+translation classes: 660
+controls: all six graphs of the note satisfy the model assumptions and all six link conditions
+ordered triples of classes at grid 0: 97152
+unordered triples of classes at grid 0: 16192
+link sextuples passing the three linear conditions: 20160
+of these strongly regular (exact A^2 test): 20160
+isomorphism classes (bliss canonical forms): 6
+equal to the six graphs of the note: True
+  Gamma_1: 2016 solutions
+  Gamma_2: 2016 solutions
+  Gamma_3: 6048 solutions
+  Gamma_4: 6048 solutions
+  Gamma_5: 2016 solutions
+  Gamma_6: 2016 solutions

@@ -15,4 +15,9 @@ $PY construct/audit.py | cmp - "$ROOT/construct/audit.txt" && echo "audit.py rep
 $PY construct/symmetry.py | cmp - "$ROOT/construct/symmetry.txt" && echo "symmetry.py reproduces symmetry.txt"
 $PY verify/audit_indep.py | cmp - "$ROOT/verify/audit_indep.txt" && echo "audit_indep.py reproduces audit_indep.txt"
 $PY verify/audit_fourier.py | cmp - "$ROOT/verify/audit_fourier.txt" && echo "audit_fourier.py reproduces audit_fourier.txt"
+if [ "${1:-}" = "--complete" ]; then
+  ${CC:-cc} -O2 -o "$TMP/enum" verify/complete/enum.c
+  "$TMP/enum" "$TMP/kept.bin"
+  $PY verify/complete/search.py "$TMP/kept.bin" | cmp - "$ROOT/verify/complete/search.txt" && echo "search.py reproduces search.txt"
+fi
 echo "ALL CHECKS PASS"

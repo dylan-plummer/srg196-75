@@ -1,6 +1,6 @@
 # Strongly regular graphs with parameters (196,75,26,30)
 
-Dylan Plummer. Draft, 15 December 2026. Preprint: [`note/srg196_75.pdf`](note/srg196_75.pdf).
+Dylan Plummer and Anton Kovaľ. Version 1.0, 16 December 2026. Preprint: [`note/srg196_75.pdf`](note/srg196_75.pdf).
 
 ## Results
 
@@ -9,6 +9,9 @@ Dylan Plummer. Draft, 15 December 2026. Preprint: [`note/srg196_75.pdf`](note/sr
   as open on 15 December 2026.
 - These are the parameters of negative Latin square type NL₅(14). By De Winter–Wang (2016) no abelian group of order 196
   contains a partial difference set of this type, so the standard constructions do not apply.
+- **Within the four-grid model these are all.** If every link has overlaps invariant under the reflection and
+  opposite links have equal overlaps, every strongly regular graph in the model is one of the six (Proposition 4.2;
+  exhaustive search, run independently by both authors).
 - None of the six is vertex-transitive (so none is a Cayley graph). Their automorphism groups are C₂₁, C₂₁, C₇, C₇,
   C₇⋊C₃ and C₇⋊C₃.
 
@@ -47,17 +50,27 @@ A² = 45I − 4A + 30J directly for the first example. The other five examples a
 | `construct/symmetry.py` | automorphism groups and orbits (pynauty, python-igraph, SymPy) |
 | `verify/audit_indep.py` | independent rebuild from the text, comparison with the files, exact A² identity, 4-cliques, nauty groups and canonical forms |
 | `verify/audit_fourier.py` | the numerical facts used in the direct proof (line counts, Parseval, phase table, the 8×8 block) |
+| `verify/complete/enum.c` | enumerates the 68,938,800 binary 7×7 arrays with row and column sums 3 and keeps the 32,340 with reflection-invariant overlaps (`kept.bin`) |
+| `verify/complete/search.py` | the search of Proposition 4.2: controls on the six graphs, 660 orbits, 97,152 ordered triples, 20,160 solutions, all strongly regular, exactly the six classes (NumPy, python-igraph); output `search.txt` |
 
 ## Run
 
 ```
-./verify_all.sh      # regenerates the graphs in a temporary copy and compares every recorded output
+./verify_all.sh             # regenerates the graphs in a temporary copy and compares every recorded output
+./verify_all.sh --complete  # also reruns the search of Proposition 4.2 (C compiler; about 75 minutes on one core)
 ```
 
 ## Credit
 
 GPT 6.3 Astra (OpenAI) found the construction and the six examples and wrote a first note with the programs in `construct/`.
 Claude Opus 5.5 (Anthropic) audited the construction, wrote the independent checks in `verify/` and drafted the note.
+The construction, the six examples and the proofs are due to the first author (found with GPT 6.3 Astra). The second
+author contributed the record of earlier attempts on this parameter set and an independent rebuild of all six graphs
+from the text of the note (formula (1) and Table 1, with separate code written with Claude Opus 5.5, without using
+the first author's programs), including the exact A² test, the 4-clique counts and the automorphism groups (separate
+individualization-refinement code and nauty). The second author's search found the completeness count of
+Proposition 4.2 (3,360 solutions up to the order of the three links from grid 0); `verify/complete/` is the first
+author's independent second run (20,160 = 6 × 3,360 ordered solutions, the same six classes).
 
 ## License
 
