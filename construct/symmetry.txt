@@ -1,0 +1,6 @@
+A order 21 abelian True cyclic True orbit sizes {21: 9, 7: 1} element orders {1: 1, 7: 6, 3: 2, 21: 12}
+B order 21 abelian True cyclic True orbit sizes {21: 9, 7: 1} element orders {1: 1, 7: 6, 21: 12, 3: 2}
+C order 7 abelian True cyclic True orbit sizes {7: 28} element orders {1: 1, 7: 6}
+D order 7 abelian True cyclic True orbit sizes {7: 28} element orders {1: 1, 7: 6}
+E order 21 abelian False cyclic False orbit sizes {21: 9, 7: 1} element orders {1: 1, 7: 6, 3: 14}
+F order 21 abelian False cyclic False orbit sizes {21: 9, 7: 1} element orders {1: 1, 7: 6, 3: 14}

@@ -1,0 +1,8 @@
+Seed, line projections, six dilations, phase identities and plain matrix verified
+A degrees 75 and 120, edges 7350 11760 both identities OK, K4 118069
+B degrees 75 and 120, edges 7350 11760 both identities OK, K4 117712
+C degrees 75 and 120, edges 7350 11760 both identities OK, K4 118587
+D degrees 75 and 120, edges 7350 11760 both identities OK, K4 118440
+E degrees 75 and 120, edges 7350 11760 both identities OK, K4 117985
+F degrees 75 and 120, edges 7350 11760 both identities OK, K4 118293
+Six distinct graphs and their six distinct complements verified

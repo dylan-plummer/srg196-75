@@ -1,0 +1,5 @@
+line counts  sum_{x+ty=z} F = 3 + chi(t) h(z - d(t))  and d(t) = 6,0,4,1,6,4: OK
+R real, even; R(u)^2 + R(2u)^2 + R(4u)^2 = 49 for all u != 0: OK
+F-hat(u,v) = chi(v/u) R(u) zeta^(u^2/v + 5 v chi(v/u)) for uv != 0: OK
+phase table q/p^2 = T_j - T_i and 5 chi(pq)/q = W_i - eps W_j: OK
+8x8 block squares to 49 I: OK

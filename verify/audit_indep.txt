@@ -1,0 +1,16 @@
+masks of A agree with F(p x, q y)
+all six satisfy A^2 = 45 I - 4 A + 30 J  (srg(196,75,26,30))
+graph6 files (one, six, six complements) agree with the rebuilt matrices
+A K4 = 118069
+B K4 = 117712
+C K4 = 118587
+D K4 = 118440
+E K4 = 117985
+F K4 = 118293
+A |Aut| = 21 orbit sizes [(7, 1), (21, 9)]
+B |Aut| = 21 orbit sizes [(7, 1), (21, 9)]
+C |Aut| = 7 orbit sizes [(7, 28)]
+D |Aut| = 7 orbit sizes [(7, 28)]
+E |Aut| = 21 orbit sizes [(7, 1), (21, 9)]
+F |Aut| = 21 orbit sizes [(7, 1), (21, 9)]
+pairwise nonisomorphic: True

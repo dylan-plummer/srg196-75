@@ -1,0 +1,230 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,amsmath,mathtools}
+\usepackage{booktabs}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Strongly regular graphs with parameters (196,75,26,30)},pdfauthor={Dylan Plummer}}
+\usepackage{tikz}
+\setlength{\emergencystretch}{1.5em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}_7}
+\newcommand{\one}{\mathbf{1}}
+\DeclareMathOperator{\srg}{srg}
+\DeclareMathOperator{\Aut}{Aut}
+
+\title[Strongly regular graphs with parameters $(196,75,26,30)$]{Strongly regular graphs with parameters \texorpdfstring{$(196,75,26,30)$}{(196,75,26,30)}}
+\author{Dylan Plummer}
+\address{Postdoctoral Fellow, Case Western Reserve University School of Medicine, Cleveland, Ohio, USA\newline ORCID 0000-0002-8901-5369}
+\email{dylan.plummer@case.edu}
+\date{Draft, 15 December 2026}
+
+\subjclass[2020]{05E30}
+\keywords{strongly regular graph, negative Latin square type, rook graph, Fourier analysis}
+
+\begin{document}
+
+\begin{abstract}
+We construct six pairwise nonisomorphic strongly regular graphs with parameters $(196,75,26,30)$. These are the parameters of negative Latin square type $\mathrm{NL}_5(14)$; since $14$ is not a prime power and no abelian group of order $196$ contains a partial difference set of this type, the standard cyclotomic and partial difference set constructions do not apply. The vertex set is the union of four $7\times7$ rook graphs, and every link between two grids is given by a binary $7\times7$ pattern applied to coordinate differences, except that the links among three of the grids reflect the first coordinate. For one example a Fourier computation over $\F$ proves strong regularity by hand: the reflection pairs opposite frequencies, and on each pair the off-diagonal part squares to $49$ times the identity. The six graphs have automorphism groups of orders $21$, $21$, $7$, $7$, $21$ and $21$, and none of them is vertex-transitive.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A strongly regular graph with parameters $(196,75,26,30)$ has restricted eigenvalues $5$ and $-9$, with multiplicities $120$ and $75$. These are the parameters $(n^2,m(n+1),m^2+3m-n,m(m+1))$ of negative Latin square type $\mathrm{NL}_m(n)$~\cite{Mes64,BVM22} with $m=5$ and $n=14$. Most known graphs of negative Latin square type come from partial difference sets in abelian groups of order $n^2$~\cite{Ma94}, usually built over finite fields; for $n=14$ no abelian group of order $196$ contains a partial difference set of this type~\cite{DW16}. Of the other parameter sets $\mathrm{NL}_m(14)$, $\mathrm{NL}_4(14)=(196,60,14,20)$~\cite{HHL09} and $\mathrm{NL}_6(14)=(196,90,40,42)$~\cite{P196} are realized, and $\mathrm{NL}_3(14)=(196,45,4,12)$ is open. The pair $(196,75,26,30)$, $(196,120,74,72)$ was listed as open (``?'') in Brouwer's table~\cite{BrT} when checked on 15 December 2026.
+
+\begin{theorem}\label{thm:main}
+There are at least six pairwise nonisomorphic strongly regular graphs with parameters $(196,75,26,30)$, and hence at least six with parameters $(196,120,74,72)$.
+\end{theorem}
+
+Section~\ref{sec:constr} gives the construction and reduces strong regularity to one matrix identity on a subspace of dimension $144$. Section~\ref{sec:fourier} proves that identity for the first example by a Fourier computation that can be checked by hand. Section~\ref{sec:six} lists binary data for all six examples and the invariants that distinguish them.
+
+\section{Four grids}\label{sec:constr}
+
+Take four grids $V_i=\{i\}\times\F^2$, $0\le i\le3$. Within a grid join two distinct points if they share a row or a column, so that each grid is a $7\times7$ rook graph. For $i<j$, join $(i,x,y)$ and $(j,z,w)$ exactly when
+\begin{equation}\label{eq:rule}
+ F\bigl(p_{ij}(x-\epsilon_{ij}z),\,q_{ij}(y-w)\bigr)=1 ,
+\end{equation}
+where all coordinates are in $\F$, rows and columns of $F$ are numbered from $0$ to $6$, and
+\[
+F=\begin{pmatrix}
+0&1&0&0&1&0&1\\
+0&1&0&1&1&0&0\\
+0&1&1&0&0&1&0\\
+1&0&0&0&0&1&1\\
+1&0&0&0&1&0&1\\
+1&0&1&1&0&0&0\\
+0&0&1&1&0&1&0
+\end{pmatrix},
+\qquad
+\begin{array}{c|rrrrrr}
+ij&01&02&03&12&13&23\\\hline
+p_{ij}&1&4&2&5&3&6\\
+q_{ij}&1&4&6&4&1&3\\
+\epsilon_{ij}&1&1&1&-1&-1&-1
+\end{array}
+\]
+Call the resulting graph $\Gamma_1$, let $A$ be its adjacency matrix, and write $A_{ij}$ for the $V_i\times V_j$ block of $A$ (a \emph{link} when $i\ne j$). Every row and every column of $F$ has sum $3$, so each point has $12$ neighbors in its own grid and $21$ in each of the other three. The links from $V_0$ use coordinate differences, while the sign $\epsilon_{ij}=-1$ on the links among $V_1,V_2,V_3$ reflects the first coordinate (Figures~\ref{fig:grids} and~\ref{fig:twist}). Every link depends on $y-w$ only, so $(i,x,y)\mapsto(i,x,y+1)$ is an automorphism.
+
+\begin{figure}[ht]
+\centering
+\resizebox{0.92\textwidth}{!}{\input{figures/fig_grids.tikz}}
+\caption{The four grids $V_0,\dots,V_3$, each a $7\times7$ rook graph. The links from $V_0$ (solid) use coordinate differences, and the links among $V_1,V_2,V_3$ (dashed) reflect the first coordinate; each link is labeled by its scale factors $(p_{ij},q_{ij})$. One vertex of $V_0$ is shown with its $12$ neighbors in its own grid.}\label{fig:grids}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{\input{figures/fig_twist.tikz}}
+\caption{In all panels the cell $(x,y)$ is in column $x$ and row $y$, counted from the bottom left. (a) The pattern $F$. (b) The $21$ neighbors in $V_0$ of each of the vertices $(1,0,0)$ and $(1,1,0)$: along a plain link the neighborhood shifts by $+1$ in the first coordinate when the vertex does. (c) Their neighbors in $V_2$: along a reflected link it shifts by $-1$.}\label{fig:twist}
+\end{figure}
+
+\begin{proposition}\label{prop:spectral}
+Let $U$ be the space of complex functions on the vertex set with zero sum along every row and every column of every grid. Then $U$ is $A$-invariant. If the restriction $M$ of $A+2I$ to $U$ satisfies $M^2=49I_U$, then $A^2=45I-4A+30J$, so $\Gamma_1$ is strongly regular with parameters $(196,75,26,30)$.
+\end{proposition}
+
+\begin{proof}
+On functions constant on each grid, $A$ acts by $21J_4-9I_4$, with eigenvalues $75,-9,-9,-9$. On a function supported on one grid, depending on one coordinate only and with zero sum, the rook graph acts by $5$ (its spectrum is $12,5,-2$~\cite{BVM22}), and the links contribute nothing because the rows and columns of $F$ have constant sum. These $4+48=52$ eigenvectors span $U^\perp$; since $A$ is symmetric and preserves $U^\perp$, it preserves $U$, which has dimension $4\cdot6^2=144$. On $U$ every rook graph acts by $-2$, so $M$ is made of the links, with zero diagonal blocks. If $M^2=49I_U$, then $A$ has eigenvalues $5$ and $-9$ on $U$, so $(A-5I)(A+9I)$ vanishes on the orthogonal complement of the constants. On the constants it acts by $70\cdot84=30\cdot196$, which gives $A^2=45I-4A+30J$. The off-diagonal entries give $26$ common neighbors on edges and $30$ on non-edges, and $\operatorname{tr}A=0$ gives the multiplicities $120$ and $75$ of $5$ and $-9$.
+\end{proof}
+
+\section{A direct proof for the first example}\label{sec:fourier}
+
+Let $\zeta=\exp(2\pi i/7)$, let $\chi$ be the quadratic character of $\F^*$ and put
+\[
+ h=(h(0),\dots,h(6))=(-2,-1,2,0,0,2,-1),\qquad R(u)=\sum_{z\in\F}h(z)\zeta^{uz},\qquad d(t)=t^{-1}+5t\chi(t).
+\]
+\begin{lemma}\label{lem:lines}
+For $t=1,\dots,6$ the shifts $d(t)$ are $6,0,4,1,6,4$, and for every $z\in\F$
+\[
+ \sum_{x+ty=z}F(x,y)=3+\chi(t)\,h\bigl(z-d(t)\bigr).
+\]
+Consequently, for $uv\ne0$ and $t=v/u$,
+\[
+ \widehat F(u,v)=\sum_{x,y}F(x,y)\zeta^{ux+vy}=\chi(t)R(u)\,\zeta^{\,u^2/v+5v\chi(t)} .
+\]
+\end{lemma}
+\begin{proof}
+The line counts are read off from $F$; for example, at $t=1$ the seven counts are $2,5,3,3,5,2,1$. Taking the Fourier transform in $z$ at frequency $u\ne0$, the constant $3$ contributes nothing and the rest gives $\chi(t)R(u)\zeta^{ud(t)}$, where $ud(t)=u^2/v+5v\chi(t)$.
+\end{proof}
+
+Since $h$ is even, $R$ is real and even. As $\sum h=0$ and $\sum h^2=14$, Parseval gives $\sum_{s\in\F^*}R(s)^2=98$, and since $\{1,2,4\}$ and $\{-1,-2,-4\}$ are the two cosets of the squares,
+\begin{equation}\label{eq:49}
+ R(u)^2+R(2u)^2+R(4u)^2=49\qquad(u\ne0).
+\end{equation}
+
+On one grid the characters $e_{u,v}(x,y)=\zeta^{-ux-vy}$ with $uv\ne0$ form a basis of the functions with zero row and column sums. For $i<j$ the link $A_{ij}$ maps $e_{\epsilon u,v}$ on $V_j$ to $\widehat F(u/p,v/q)\,e_{u,v}$ on $V_i$, and $A_{ji}$ maps $e_{u,v}$ back to the complex conjugate coefficient times $e_{\epsilon u,v}$, with $p,q,\epsilon$ from column $ij$. Hence $e_{\pm u,v}$ on the four grids span an $8$-dimensional $M$-invariant space, and the $18$ such spaces give $18\cdot8=144=\dim U$. Put $T=(0,1,2,5)$ and $W=(6,1,3,1)$. The six columns satisfy
+\[
+ q/p^2=T_j-T_i,\qquad 5\chi(pq)/q=W_i-\epsilon W_j ,
+\]
+so with $\phi_i(u,v)=-T_iu^2/v+W_iv\chi(v/u)$ the exponent of $\zeta$ in the coefficient of $A_{ij}$ is $\phi_i(u,v)-\phi_j(\epsilon u,v)$. In the basis $b_i(u,v)=\zeta^{\phi_i(u,v)}e_{u,v}$ on $V_i$, the link $A_{ij}$ maps $b_j(\epsilon u,v)$ to $\chi(v/u)\chi(pq)R(u/p)\,b_i(u,v)$, using $\chi(-1)=-1$.
+
+\begin{proof}[Proof of $M^2=49I_U$ for $\Gamma_1$]
+Write $a=R(u)$, $b=R(2u)$, $c=R(4u)$ and order each pair as $u,-u$. On the invariant space, $M$ equals
+\[
+ \chi(v/u)
+ \begin{pmatrix}
+ 0&aZ&bZ&-cZ\\
+ aZ&0&-cL&-bL\\
+ bZ&cL&0&aL\\
+ -cZ&bL&-aL&0
+ \end{pmatrix},\qquad Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\quad L=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+Using $Z^2=I$ and $L^2=-I$, its square is $(a^2+b^2+c^2)I_8=49I_8$ by~\eqref{eq:49}: the reflection pairs opposite first frequencies, so that the two contributions through intermediate grids cancel; for instance the $(0,1)$ and $(1,2)$ blocks of the square are $bcZL-cbZL=0$ and $abI+abL^2=0$. By Proposition~\ref{prop:spectral}, $\Gamma_1$ is strongly regular with parameters $(196,75,26,30)$.
+\end{proof}
+
+\section{Six examples}\label{sec:six}
+
+Keep the grids and the signs $\epsilon_{ij}$, and replace~\eqref{eq:rule} by $B_{ij}(x-\epsilon_{ij}z,\,y-w)=1$ for binary arrays $B_{ij}$. Table~\ref{tab:masks} lists, for each example $\Gamma_1,\dots,\Gamma_6$ and each pair $ij$, the integers $m_x=\sum_{y=0}^62^yB_{ij}(x,y)$, $x=0,\dots,6$. For $\Gamma_1$, $B_{ij}(x,y)=F(p_{ij}x,q_{ij}y)$; for instance $82=2^1+2^4+2^6$ is the first row of $F$.
+
+\begin{table}[ht]
+\centering\small
+\caption{Binary data $m_0,\dots,m_6$ of the arrays $B_{ij}$ for the six examples.}\label{tab:masks}
+\begin{tabular}{c@{\qquad}c@{\qquad}c}
+\toprule
+$ij$ & $\Gamma_1$ & $\Gamma_2$\\\midrule
+01 & \texttt{082\ 026\ 038\ 097\ 081\ 013\ 044} & \texttt{104\ 088\ 022\ 050\ 041\ 069\ 007}\\
+02 & \texttt{038\ 035\ 070\ 081\ 028\ 088\ 041} & \texttt{022\ 042\ 073\ 104\ 081\ 052\ 007}\\
+03 & \texttt{074\ 100\ 011\ 052\ 088\ 007\ 049} & \texttt{088\ 035\ 044\ 082\ 049\ 076\ 007}\\
+12 & \texttt{038\ 081\ 041\ 070\ 088\ 035\ 028} & \texttt{056\ 037\ 026\ 069\ 104\ 019\ 070}\\
+13 & \texttt{082\ 097\ 044\ 038\ 013\ 026\ 081} & \texttt{035\ 082\ 098\ 073\ 028\ 013\ 052}\\
+23 & \texttt{100\ 026\ 011\ 069\ 021\ 056\ 098} & \texttt{035\ 019\ 044\ 104\ 081\ 084\ 014}\\
+\midrule
+$ij$ & $\Gamma_3$ & $\Gamma_4$\\\midrule
+01 & \texttt{044\ 084\ 097\ 049\ 026\ 074\ 007} & \texttt{021\ 112\ 104\ 069\ 042\ 026\ 007}\\
+02 & \texttt{021\ 041\ 100\ 050\ 070\ 088\ 011} & \texttt{021\ 041\ 100\ 050\ 070\ 088\ 011}\\
+03 & \texttt{049\ 070\ 073\ 038\ 056\ 088\ 007} & \texttt{049\ 076\ 112\ 035\ 076\ 026\ 007}\\
+12 & \texttt{112\ 076\ 049\ 007\ 026\ 076\ 035} & \texttt{022\ 097\ 044\ 081\ 050\ 073\ 014}\\
+13 & \texttt{022\ 050\ 041\ 076\ 041\ 070\ 081} & \texttt{081\ 042\ 019\ 042\ 076\ 069\ 052}\\
+23 & \texttt{037\ 007\ 098\ 082\ 013\ 088\ 056} & \texttt{013\ 088\ 082\ 097\ 052\ 042\ 007}\\
+\midrule
+$ij$ & $\Gamma_5$ & $\Gamma_6$\\\midrule
+01 & \texttt{042\ 084\ 112\ 067\ 056\ 013\ 007} & \texttt{041\ 014\ 112\ 097\ 084\ 026\ 007}\\
+02 & \texttt{019\ 084\ 100\ 042\ 041\ 082\ 013} & \texttt{019\ 084\ 100\ 042\ 041\ 082\ 013}\\
+03 & \texttt{044\ 019\ 076\ 073\ 112\ 050\ 007} & \texttt{056\ 073\ 081\ 050\ 076\ 038\ 007}\\
+12 & \texttt{056\ 050\ 100\ 019\ 013\ 076\ 067} & \texttt{100\ 076\ 007\ 019\ 056\ 098\ 025}\\
+13 & \texttt{042\ 019\ 041\ 084\ 082\ 100\ 013} & \texttt{013\ 100\ 082\ 084\ 041\ 019\ 042}\\
+23 & \texttt{097\ 014\ 082\ 028\ 011\ 037\ 112} & \texttt{056\ 067\ 022\ 028\ 074\ 037\ 097}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}\label{prop:six}
+The six graphs of Table~\ref{tab:masks} are strongly regular with parameters $(196,75,26,30)$ and pairwise nonisomorphic, with the invariants of Table~\ref{tab:inv}. None of them is vertex-transitive.
+\end{proposition}
+
+\begin{proof}
+For the adjacency matrix of each graph, $A^2=45I-4A+30J$ holds exactly; equivalently every vertex has degree $75$, and the $7350$ edges and $11760$ non-edges have $26$ and $30$ common neighbors. The numbers of $4$-cliques, computed as one sixth of the sum over edges of the number of edges induced on the common neighborhood, are distinct. The automorphism groups were computed with nauty~\cite{MP14} and bliss~\cite{JK07}; since they have order at most $21<196$, no example is vertex-transitive.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Invariants of the six examples ($\Gamma_1,\dots,\Gamma_6$ are A--F in the data files).}\label{tab:inv}
+\begin{tabular}{crll}
+\toprule
+& $4$-cliques & $\Aut$ & orbit lengths on vertices\\\midrule
+$\Gamma_1$ & $118069$ & $C_{21}$ & $7$, $21^9$\\
+$\Gamma_2$ & $117712$ & $C_{21}$ & $7$, $21^9$\\
+$\Gamma_3$ & $118587$ & $C_7$ & $7^{28}$\\
+$\Gamma_4$ & $118440$ & $C_7$ & $7^{28}$\\
+$\Gamma_5$ & $117985$ & $C_7\rtimes C_3$ & $7$, $21^9$\\
+$\Gamma_6$ & $118293$ & $C_7\rtimes C_3$ & $7$, $21^9$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}\label{rem:search}
+The examples come from a search over binary $7\times7$ arrays with all row and column sums $3$. Writing $C(d)$ for the overlap of such an array with its translate by $d$, squaring the off-diagonal part on $U$ shows that on the three links from grid $0$ the overlaps must add up to $63$ at $d=0$, $21$ for a nonzero axial shift and $28$ when both coordinates of $d$ are nonzero. The search kept overlaps invariant under reflection of the first coordinate, matched triples by this condition and solved for the opposite links by requiring the two paths of length two through the other grids to cancel on every paired frequency. Only the exact data of Table~\ref{tab:masks} are needed for Theorem~\ref{thm:main}; the search gives no upper bound on the number of isomorphism classes.
+\end{remark}
+
+\begin{remark}\label{rem:models}
+The examples are invariant under the translations $(i,x,y)\mapsto(i,x,y+c)$ but not under the full translation group $\F^2$ acting on all four grids, since their automorphism groups have order $7$ or $21$. In particular they are not block-circulant over a group of order $49$ with four fibers, and by~\cite{DW16} none is a Cayley graph of an abelian group. The construction is a two-dimensional analogue of twisting a block-circulant model by multipliers: here the twist is the linear map $(x,y)\mapsto(-x,y)$ on three of the six links.
+\end{remark}
+
+\section*{Data and verification}
+
+The repository contains the six graphs and their complements in graph6 format, the adjacency matrix of $\Gamma_A$, the data of Table~\ref{tab:masks}, the programs that generate the graphs from this data (\texttt{construct/}) and checks of all statements: \texttt{construct/audit.py} reads the graph files, checks $A^2=45I-4A+30J$ and its analog for the complements, Lemma~\ref{lem:lines} and the identities for $T$ and $W$, and counts $4$-cliques; \texttt{construct/symmetry.py} computes the automorphism groups with nauty and bliss. The scripts in \texttt{verify/} were written from the statements of this note, without importing code from \texttt{construct/}: \texttt{verify/audit\_indep.py} rebuilds all six graphs from~\eqref{eq:rule} and Table~\ref{tab:masks}, compares them with the files, checks $A^2=45I-4A+30J$ in exact integer arithmetic, recounts the $4$-cliques and recomputes the automorphism groups and a canonical form for each graph; \texttt{verify/audit\_fourier.py} checks Lemma~\ref{lem:lines}, \eqref{eq:49}, the phase table and the square of the $8\times8$ block.
+
+\section*{Use of AI}
+
+GPT~6.3 Astra (OpenAI) found the construction and the six examples and wrote a first note with the programs in \texttt{construct/}. Claude Opus~5.5 (Anthropic) audited the construction, wrote the independent checks in \texttt{verify/} and drafted this text. The author has verified every proof and every computational claim.
+
+\begin{thebibliography}{9}
+\bibitem{BrT} A.~E. Brouwer, Parameters of strongly regular graphs, \url{https://aeb.win.tue.nl/graphs/srg/srgtab.html}, accessed 15 December 2026.
+\bibitem{MP14} B.~D. McKay and A.~Piperno, Practical graph isomorphism, II, \emph{J. Symbolic Comput.} \textbf{60} (2014), 94--112; doi:10.1016/j.jsc.2013.09.003.
+\bibitem{BVM22} A.~E. Brouwer and H.~Van Maldeghem, \emph{Strongly Regular Graphs}, Encyclopedia Math. Appl. 182, Cambridge University Press, 2022; doi:10.1017/9781009057226.
+\bibitem{DW16} S.~De Winter and Z.~Wang, Classification of partial difference sets in abelian groups of order $4p^2$, \emph{Des. Codes Cryptogr.} \textbf{84} (2016), 451--461; doi:10.1007/s10623-016-0280-x.
+\bibitem{HHL09} T.~Huang, L.~Huang and M.-I. Lin, On a class of strongly regular designs and quasi-semisymmetric designs, \emph{Adv. Lect. Math.} \textbf{8} (2009), 129--153.
+\bibitem{JK07} T.~Junttila and P.~Kaski, Engineering an efficient canonical labeling tool for large and sparse graphs, in \emph{Proc. ALENEX 2007}, SIAM, 2007, 135--149; doi:10.1137/1.9781611972870.13.
+\bibitem{Ma94} S.~L. Ma, A survey of partial difference sets, \emph{Des. Codes Cryptogr.} \textbf{4} (1994), 221--261; doi:10.1007/BF01388454.
+\bibitem{Mes64} D.~M. Mesner, Negative Latin square designs, Institute of Statistics Mimeo Series 410, University of North Carolina, Chapel Hill, 1964.
+\bibitem{P196} D.~Plummer, A negative regular symmetric Hadamard matrix of order $196$ and an equiangular tight frame of $876$ vectors, preprint, 2026, \href{https://doi.org/10.5281/zenodo.25167339}{doi:10.5281/zenodo.25167339}.
+\end{thebibliography}
+
+\end{document}
